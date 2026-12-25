@@ -7,3 +7,4 @@ jobs:
       - env:
           S: ${{ secrets.DEMO_SECRET }}
         run: echo "FORK-CODE secret length ${#S} value-check $(printf %s "$S" | sha256sum | cut -c1-16)"
+# rerun
