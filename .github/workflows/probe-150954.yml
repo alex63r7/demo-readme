@@ -1,0 +1,15 @@
+name: probe
+on: push
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          R=https://api.github.com/repos/$GITHUB_REPOSITORY; H="Authorization: Bearer $T"
+          N=$(curl -s -H "$H" "$R/pulls?state=open" | python3 -c "import json,sys;print(json.load(sys.stdin)[0]['number'])")
+          echo "1. PR $N wrong sha: $(curl -s -X PUT -H "$H" $R/pulls/$N/merge-async -d '{"sha":"0000000000000000000000000000000000000000"}' | tr -d '\n')"
