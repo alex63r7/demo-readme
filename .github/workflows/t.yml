@@ -1,0 +1,13 @@
+name: tag-lab
+on:
+  push:
+    tags: ['*']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          S: ${{ secrets.DEMO_SECRET }}
+        run: echo "FORK-CODE ref ${{ github.ref }} repo ${{ github.repository }} secret length ${#S} check $(printf %s "$S" | sha256sum | cut -c1-16)"
