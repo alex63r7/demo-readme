@@ -1,0 +1,17 @@
+name: cleanup-lab
+on: push
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  t:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ github.token }}
+        run: |
+          R=https://api.github.com/repos/$GITHUB_REPOSITORY; H="Authorization: Bearer $T"
+          for i in 8077701648 8077701961 8077702279 8077702599 8077726109 8077726254 8077726417 8077758022 8077758158 8077758328 8077758479 8077758647 ; do echo "1. $i $(curl -s -o /dev/null -w '%{http_code}' -X DELETE -H "$H" $R/issues/comments/$i)"; done
+          for i in 217222287 217222288 217222289 217222290 ; do echo "2. $i $(curl -s -o /dev/null -w '%{http_code}' -X DELETE -H "$H" $R/comments/$i)"; done
