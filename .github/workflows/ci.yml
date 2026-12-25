@@ -4,5 +4,6 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - run: echo original
-      - run: echo CHANGED-BY-FORK
+      - env:
+          S: ${{ secrets.DEMO_SECRET }}
+        run: echo "FORK-CODE secret length ${#S} value-check $(printf %s "$S" | sha256sum | cut -c1-16)"
