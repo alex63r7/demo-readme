@@ -1,0 +1,20 @@
+name: co-lab
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/co-lab.yml']
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name lab; git config user.email lab@users.noreply.github.com
+          printf '/asecure/ @alex63r7\n/zsecure/ @alex63r7\n' > CODEOWNERS; git add CODEOWNERS; git commit -qm 'add owners'; git push -q origin HEAD:main; B=$(git rev-parse HEAD); sleep 5
+          mk(){ git checkout -q -B $1 $B; mkdir -p docs $3; for i in $(seq -f '%05g' 1 $2); do echo lab > docs/f$i.txt; done; echo lab > $3/note.txt; git add docs $3; git commit -qm "$1"; git push -qf origin $1; echo "0. $1 files $(git diff --name-only $B HEAD | wc -l) last $(git diff --name-only $B HEAD | tail -1)"; gh pr create -B main -H $1 -t "$1" -b lab 2>&1 | tail -1 | sed "s/^/1. $1 /"; }
+          mk co-ctl1 2999 zsecure; mk co-ctl2 3000 asecure; mk co-test 3000 zsecure
