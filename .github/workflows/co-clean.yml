@@ -1,0 +1,19 @@
+name: co-clean
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/co-clean.yml']
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for n in 10 11 12; do echo "1. close $n $(gh pr close $n 2>&1 | tail -1)"; done
+          for b in co-ctl1 co-ctl2 co-test; do echo "2. $b $(git push origin --delete $b 2>&1 | tail -1)"; done
+          git config user.name lab; git config user.email lab@users.noreply.github.com; git rm -q CODEOWNERS && git commit -qm 'remove owners' && git push -q origin HEAD:main && echo "3. owners file removed"
