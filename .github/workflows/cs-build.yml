@@ -1,0 +1,16 @@
+name: cs-build
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cs-build.yml']
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name lab; git config user.email lab@users.noreply.github.com; B=$(git rev-parse HEAD)
+          mk(){ git checkout -q -B $1 $B; mkdir -p docs $2; for i in $(seq -f '%05g' 1 3000); do echo lab > docs/f$i.txt; done; echo '// lab' > $2/app.js; git add docs $2; git commit -qm "$1"; git push -qf origin $1; echo "1. $1 files $(git diff --name-only $B HEAD | wc -l) last $(git diff --name-only $B HEAD | tail -1)"; }
+          mk cs-ctl aa; mk cs-test zz
