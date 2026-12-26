@@ -1,0 +1,18 @@
+name: cs-clean
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cs-clean.yml']
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for n in 13 14; do echo "1. $(gh pr close $n 2>&1 | tail -1)"; done
+          for b in cs-ctl cs-test; do gh api -X DELETE repos/$GH_REPO/git/refs/heads/$b && echo "2. deleted $b"; done
